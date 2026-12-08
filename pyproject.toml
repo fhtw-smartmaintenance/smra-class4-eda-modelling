@@ -1,0 +1,23 @@
+[project]
+name = "smra-class4-eda-modelling"
+version = "2026.1"
+description = "SMRA Class 4 - Exploratory data analysis and Cox PH regression"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "smra-data[explorer,survset]",
+    "lifelines>=0.30.3",
+    "scikit-learn",
+    "scipy",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "nbformat>=4.2.0",
+    "ipykernel",
+    "ipywidgets",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+smra-data = { git = "https://github.com/fhtw-smartmaintenance/smra-data", branch = "main" }

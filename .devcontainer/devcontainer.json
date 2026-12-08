@@ -1,0 +1,33 @@
+{
+  "name": "SMRA - Smart Maintenance & Reliability Analysis",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+  },
+  "postCreateCommand": "python -m pip install --user --quiet uv && python -m uv sync --frozen",
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": {
+      "label": "SMRA Data Explorer",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "workbench.colorTheme": "Default Light Modern",
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "jupyter.notebookFileRoot": "${fileDirname}"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "GitHub.copilot",
+        "mechatroner.rainbow-csv"
+      ]
+    }
+  }
+}
